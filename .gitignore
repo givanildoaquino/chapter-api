@@ -1,0 +1,29 @@
+# Build
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Logs e temporários
+*.log
+*.tmp
+TestResults/
+
+# Configurações locais e segredos
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+.env
+
+# SO
+.DS_Store
+Thumbs.db
