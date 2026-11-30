@@ -1,6 +1,6 @@
 # Chapter API
 
-API RESTful em **ASP.NET Core (.NET 10)** para gerenciamento de livros do aplicativo Chapter, com **Entity Framework Core**, **SQL Server**, autenticação **JWT** e documentação **Swagger**. Arquitetura em camadas (Controllers, Interfaces, Repositories, Models, ViewModels e Contexts).
+API RESTful em **ASP.NET Core (.NET 8)** para gerenciamento de livros do aplicativo Chapter, com **Entity Framework Core**, **SQL Server**, autenticação **JWT** e documentação **Swagger**. Arquitetura em camadas (Controllers, Interfaces, Repositories, Models, ViewModels e Contexts).
 
 ## Estrutura
 
@@ -23,7 +23,7 @@ chapter-api/
 
 ## Pré-requisitos
 
-- Visual Studio 2026 (com a carga de trabalho ASP.NET e desenvolvimento web), que já inclui o .NET 10 SDK
+- Visual Studio (com a carga de trabalho ASP.NET e desenvolvimento web) e .NET 8 SDK
 - SQL Server e SSMS ou Azure Data Studio
 - Insomnia ou Postman (opcional)
 
