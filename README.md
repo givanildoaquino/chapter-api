@@ -1,5 +1,7 @@
 # Chapter API
 
+**Autor:** Givanildo Aquino — SENAI, Desenvolvimento de APIs
+
 API RESTful em **ASP.NET Core (.NET 8)** para gerenciamento de livros do aplicativo Chapter, com **Entity Framework Core**, **SQL Server**, autenticação **JWT** e documentação **Swagger**. Arquitetura em camadas (Controllers, Interfaces, Repositories, Models, ViewModels e Contexts).
 
 ## Estrutura
