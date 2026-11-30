@@ -31,38 +31,43 @@ dotnet restore
 dotnet run
 ```
 
-4. **Swagger:** Com a API rodando, acesse `https://localhost:5001/swagger`.
+Assim que subir, a interface do Swagger estará disponível em `https://localhost:5001/swagger`.
 
-## Autenticação
+## Testando a Autenticação
 
-As rotas de cadastro, alteração e exclusão são protegidas por token JWT. Para usá-las:
+As rotas de leitura (`GET`) são públicas, mas para cadastrar, editar ou excluir livros é preciso estar autenticado:
 
-1. Faça login em `POST /api/Login` com o usuário de teste criado pelo `db.sql`:
+1. Faça uma requisição `POST` em `/api/Login` enviando as credenciais de teste criadas pelo script SQL:
 
 ```json
-{ "email": "email@sp.br", "senha": "1234" }
+{
+  "email": "email@sp.br",
+  "senha": "1234"
+}
 ```
 
-2. Copie o `token` da resposta.
-3. No Swagger, clique em **Authorize** e cole o token.
+2. Copie o valor do `token` gerado na resposta (ele tem validade de 2 horas).
+3. No Swagger, clique no botão **Authorize** no topo da página, cole apenas o token e confirme.
 
-O token vale por 2 horas.
+## Rotas Principais
 
-## Endpoints
+| Método | Rota | Descrição | Auth |
+| --- | --- | --- | --- |
+| POST | `/api/Login` | Autentica o usuário e retorna o JWT | Não |
+| GET | `/api/Livros` | Retorna todos os livros cadastrados | Não |
+| GET | `/api/Livros/{id}` | Busca um livro específico pelo ID | Não |
+| POST | `/api/Livros` | Cadastra um novo livro | Sim |
+| PUT | `/api/Livros/{id}` | Atualiza os dados de um livro existente | Sim |
+| DELETE | `/api/Livros/{id}` | Remove um livro pelo ID | Sim |
 
-| Método | Rota | O que faz | Precisa de token? |
-|--------|------|-----------|-------------------|
-| POST | `/api/Login` | Gera o token JWT | Não |
-| GET | `/api/Livros` | Lista todos os livros | Não |
-| GET | `/api/Livros/{id}` | Busca um livro pelo ID | Não |
-| POST | `/api/Livros` | Cadastra um livro | Sim |
-| PUT | `/api/Livros/{id}` | Atualiza um livro | Sim |
-| DELETE | `/api/Livros/{id}` | Exclui um livro | Sim |
-
-Exemplo de corpo para POST e PUT:
+**Exemplo de payload para `POST` e `PUT`:**
 
 ```json
-{ "titulo": "Dom Casmurro", "quantidadePaginas": 256, "disponivel": true }
+{
+  "titulo": "Dom Casmurro",
+  "quantidadePaginas": 256,
+  "disponivel": true
+}
 ```
 
 ## Respostas da API
@@ -75,4 +80,4 @@ Exemplo de corpo para POST e PUT:
 * `404` – livro não encontrado
 * `500` – erro interno no servidor
 
-> A chave JWT e o usuário de teste são apenas para fins de estudo.
+> **Nota:** As credenciais do usuário padrão e a chave secreta do JWT configurada no `appsettings.json` são estritamente para ambiente de estudo e testes locais.
