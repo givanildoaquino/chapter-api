@@ -1,66 +1,63 @@
 # Chapter API
 
-**Autor:** Givanildo Aquino — SENAI, Desenvolvimento de APIs
+API REST desenvolvida em ASP.NET Core (.NET 8) para o gerenciamento de livros do sistema Chapter. O projeto foi construído durante a unidade de Desenvolvimento de APIs do SENAI, aplicando arquitetura em camadas, Entity Framework Core com SQL Server, autenticação via JWT e documentação com Swagger.
 
-API RESTful em **ASP.NET Core (.NET 8)** para gerenciamento de livros do aplicativo Chapter, com **Entity Framework Core**, **SQL Server**, autenticação **JWT** e documentação **Swagger**. Arquitetura em camadas (Controllers, Interfaces, Repositories, Models, ViewModels e Contexts).
+Desenvolvido por **Givanildo Aquino**.
 
-## Estrutura
+## Tecnologias e Padrões
 
+* .NET 8 / ASP.NET Core Web API
+* Entity Framework Core + SQL Server
+* Autenticação JWT (Bearer Token)
+* Swagger (OpenAPI)
+* Arquitetura em camadas (Controllers, Repositories, Interfaces, Models, ViewModels e Contexts)
+
+## Organização das Pastas
+
+* `db.sql`: script de criação do banco, tabelas e carga inicial de dados.
+* `ChapterApi/Controllers`: endpoints da API (`LoginController` e `LivrosController`).
+* `ChapterApi/Contexts`: contexto de conexão do EF Core (`ChapterContext`).
+* `ChapterApi/Interfaces` e `Repositories`: contratos e implementação de acesso aos dados.
+* `ChapterApi/Models` e `ViewModels`: entidades do banco e objetos de transferência para login.
+
+## Como rodar o projeto
+
+1. **Banco de dados:** Abra o `db.sql` no SSMS (ou Azure Data Studio) e execute o script. Ele vai criar o banco `Chapter`, as tabelas `Livros` e `Usuarios` e já inserir alguns registros para teste.
+2. **String de conexão:** Verifique o arquivo `ChapterApi/appsettings.json` e ajuste o nome do servidor SQL caso sua instância local não seja a padrão (ex: `.\SQLEXPRESS`).
+3. **Execução:** Abra o `ChapterApi.csproj` no Visual Studio e rode com **F5**, ou execute via terminal dentro da pasta `ChapterApi`:
+
+```bash
+dotnet restore
+dotnet run
 ```
-chapter-api/
-├── db.sql                      # Script do banco de dados
-├── README.md
-└── ChapterApi/
-    ├── ChapterApi.csproj
-    ├── Program.cs
-    ├── Startup.cs
-    ├── appsettings.json
-    ├── Controllers/            # LoginController, LivrosController
-    ├── Contexts/               # ChapterContext
-    ├── Interfaces/             # ILivroRepository, IUsuarioRepository
-    ├── Repositories/           # LivroRepository, UsuarioRepository
-    ├── Models/                 # Livro, Usuario
-    └── ViewModels/             # LoginViewModel
-```
 
-## Pré-requisitos
-
-- Visual Studio (com a carga de trabalho ASP.NET e desenvolvimento web) e .NET 8 SDK
-- SQL Server e SSMS ou Azure Data Studio
-- Insomnia ou Postman (opcional)
-
-## Como executar
-
-1. Execute o `db.sql` no SQL Server. Ele cria o banco `Chapter`, as tabelas `Livros` e `Usuarios` e dados de exemplo.
-2. Em `ChapterApi/appsettings.json`, ajuste o `Server` da conexão se necessário (por exemplo `.\SQLEXPRESS`).
-3. Abra `ChapterApi/ChapterApi.csproj` no Visual Studio e pressione **F5**. Ou, no terminal, dentro da pasta `ChapterApi`:
-   ```bash
-   dotnet restore
-   dotnet run
-   ```
-4. O Swagger abre em `https://localhost:5001/swagger`.
+4. **Swagger:** Com a API rodando, acesse `https://localhost:5001/swagger`.
 
 ## Autenticação
 
-1. Chame `POST /api/Login` com:
-   ```json
-   { "email": "email@sp.br", "senha": "1234" }
-   ```
-2. Copie o `token` retornado.
-3. No Swagger, clique em **Authorize** e cole apenas o token.
+As rotas de cadastro, alteração e exclusão são protegidas por token JWT. Para usá-las:
 
-O token vale por 2 horas. Os endpoints de escrita exigem o token.
+1. Faça login em `POST /api/Login` com o usuário de teste criado pelo `db.sql`:
+
+```json
+{ "email": "email@sp.br", "senha": "1234" }
+```
+
+2. Copie o `token` da resposta.
+3. No Swagger, clique em **Authorize** e cole o token.
+
+O token vale por 2 horas.
 
 ## Endpoints
 
-| Método | Rota               | Descrição              | Autenticação |
-|--------|--------------------|------------------------|--------------|
-| POST   | `/api/Login`       | Gera o token JWT       | Não          |
-| GET    | `/api/Livros`      | Lista os livros        | Não          |
-| GET    | `/api/Livros/{id}` | Busca um livro pelo ID | Não          |
-| POST   | `/api/Livros`      | Cadastra um livro      | Sim          |
-| PUT    | `/api/Livros/{id}` | Atualiza um livro      | Sim          |
-| DELETE | `/api/Livros/{id}` | Exclui um livro        | Sim          |
+| Método | Rota | O que faz | Precisa de token? |
+|--------|------|-----------|-------------------|
+| POST | `/api/Login` | Gera o token JWT | Não |
+| GET | `/api/Livros` | Lista todos os livros | Não |
+| GET | `/api/Livros/{id}` | Busca um livro pelo ID | Não |
+| POST | `/api/Livros` | Cadastra um livro | Sim |
+| PUT | `/api/Livros/{id}` | Atualiza um livro | Sim |
+| DELETE | `/api/Livros/{id}` | Exclui um livro | Sim |
 
 Exemplo de corpo para POST e PUT:
 
@@ -68,18 +65,14 @@ Exemplo de corpo para POST e PUT:
 { "titulo": "Dom Casmurro", "quantidadePaginas": 256, "disponivel": true }
 ```
 
-## Códigos de resposta
+## Respostas da API
 
-| Código | Situação                                       |
-|--------|------------------------------------------------|
-| 200    | Consulta ou atualização realizada              |
-| 201    | Livro cadastrado                               |
-| 204    | Livro excluído                                 |
-| 400    | Dados inválidos                                |
-| 401    | Token ausente ou inválido, ou login incorreto  |
-| 404    | Livro não encontrado                           |
-| 500    | Erro interno                                   |
+* `200` – consulta ou atualização feita com sucesso
+* `201` – livro cadastrado
+* `204` – livro excluído
+* `400` – dados inválidos (ex: título vazio)
+* `401` – sem token, token inválido ou login incorreto
+* `404` – livro não encontrado
+* `500` – erro interno no servidor
 
-## Observações
-
-A chave JWT e o usuário de teste servem apenas para fins didáticos.
+> A chave JWT e o usuário de teste são apenas para fins de estudo.
